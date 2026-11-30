@@ -1,0 +1,60 @@
+==================
+Message fields
+==================
+# Pose data
+std_msgs/Header header
+Pose pose
+float64[3] xyz
+string<=32[<=4] names ["a", 'b',]
+uint8[] data [0xFF, 0b10, 0o7]
+bool enabled true
+float32 gain -1.5e-2 # scalar
+string label hello world
+string quoted "a # b"
+
+---
+
+(source_file
+  (comment)
+  (field (type (message_type (package_name) (type_name))) (identifier))
+  (field (type (message_type (type_name))) (identifier))
+  (field (type (primitive_type) (array_bound (size))) (identifier))
+  (field (type (string_type (size)) (array_bound (size))) (identifier)
+    (array (string) (string)))
+  (field (type (primitive_type) (array_bound)) (identifier)
+    (array (number) (number) (number)))
+  (field (type (primitive_type)) (identifier) (boolean))
+  (field (type (primitive_type)) (identifier) (number))
+  (comment)
+  (field (type (string_type)) (identifier) (unquoted_string))
+  (field (type (string_type)) (identifier) (string)))
+
+==================
+Constants and service
+==================
+uint8 OK=0
+string NAME = robot
+---
+bool success
+
+---
+
+(source_file
+  (constant (type (primitive_type)) (identifier) (number))
+  (constant (type (string_type)) (identifier) (unquoted_string))
+  (separator)
+  (field (type (primitive_type)) (identifier)))
+
+==================
+Action and empty sections
+==================
+---
+---
+float64 progress
+
+---
+
+(source_file
+  (separator)
+  (separator)
+  (field (type (primitive_type)) (identifier)))

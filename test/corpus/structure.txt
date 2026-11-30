@@ -1,0 +1,174 @@
+==================
+Empty message
+==================
+
+---
+
+(source_file)
+
+==================
+Comment-only message
+==================
+# comment
+
+  # another comment
+
+---
+
+(source_file
+  (comment)
+  (comment))
+
+==================
+Primitive types
+==================
+bool flag
+byte octet
+char character
+float32 small_float
+float64 large_float
+int8 small_int
+uint8 small_uint
+int16 short_int
+uint16 short_uint
+int32 integer
+uint32 unsigned_integer
+int64 long_int
+uint64 long_uint
+time stamp
+duration interval
+string label
+wstring wide_label
+
+---
+
+(source_file
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (primitive_type)) (identifier))
+  (field (type (string_type)) (identifier))
+  (field (type (string_type)) (identifier)))
+
+==================
+Array fields and defaults
+==================
+Pose[3] poses
+geometry_msgs/Pose[] path
+std_msgs/Header[<=8] headers
+int32[] empty []
+bool[2] flags [true, 0]
+float64[<=3] values [1, 2,]
+wstring<=16[] names []
+string[2] labels ["", 'robot']
+
+---
+
+(source_file
+  (field (type (message_type (type_name)) (array_bound (size))) (identifier))
+  (field (type (message_type (package_name) (type_name)) (array_bound)) (identifier))
+  (field (type (message_type (package_name) (type_name)) (array_bound (size))) (identifier))
+  (field (type (primitive_type) (array_bound)) (identifier) (array))
+  (field (type (primitive_type) (array_bound (size))) (identifier) (array (boolean) (number)))
+  (field (type (primitive_type) (array_bound (size))) (identifier) (array (number) (number)))
+  (field (type (string_type (size)) (array_bound)) (identifier) (array))
+  (field (type (string_type) (array_bound (size))) (identifier) (array (string) (string))))
+
+==================
+Scalar primitive with array default
+:error
+==================
+int32 count [1, 2]
+
+---
+
+==================
+Primitive array with scalar default
+:error
+==================
+int32[] counts 1
+
+---
+
+==================
+Message with default
+:error
+==================
+geometry_msgs/Pose pose 1
+
+---
+
+==================
+Message array with default
+:error
+==================
+Pose[] poses []
+
+---
+
+==================
+Primitive array constant
+:error
+==================
+int32[] VALUES=[1, 2]
+
+---
+
+==================
+String array constant
+:error
+==================
+string[] NAMES=["a"]
+
+---
+
+==================
+Message constant
+:error
+==================
+Pose POSE=1
+
+---
+
+==================
+Scalar constant with array value
+:error
+==================
+int32 VALUE=[1]
+
+---
+
+==================
+Nested array
+:error
+==================
+int32[][] values
+
+---
+
+==================
+String array with scalar default
+:error
+==================
+string[] labels "robot"
+
+---
+
+==================
+Missing constant value
+:error
+==================
+int32 VALUE=
+
+---

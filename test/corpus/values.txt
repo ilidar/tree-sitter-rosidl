@@ -1,0 +1,112 @@
+==================
+Scalar strings and numbers
+==================
+string label 123 abc
+string reason true story
+wstring phrase hello, world
+string brackets [hello]
+string EMPTY=
+string NAME="a # b"
+float32 INF=Infinity
+float64 negative -INF
+bool enabled TRUE
+int32 count 1_000
+
+---
+
+(source_file
+  (field (type (string_type)) (identifier) (unquoted_string))
+  (field (type (string_type)) (identifier) (unquoted_string))
+  (field (type (string_type)) (identifier) (unquoted_string))
+  (field (type (string_type)) (identifier) (unquoted_string))
+  (constant (type (string_type)) (identifier))
+  (constant (type (string_type)) (identifier) (string))
+  (constant (type (primitive_type)) (identifier) (number))
+  (field (type (primitive_type)) (identifier) (number))
+  (field (type (primitive_type)) (identifier) (boolean))
+  (field (type (primitive_type)) (identifier) (number)))
+
+==================
+String array elements
+==================
+string[] labels [123 abc, true story, "a,b", 'x']
+uint8[] bytes [0xFF, 0b10, 0o7]
+float32[] values [1., -.2, +1e-2, nan]
+
+---
+
+(source_file
+  (field (type (string_type) (array_bound)) (identifier)
+    (array (unquoted_string) (unquoted_string) (string) (string)))
+  (field (type (primitive_type) (array_bound)) (identifier)
+    (array (number) (number) (number)))
+  (field (type (primitive_type) (array_bound)) (identifier)
+    (array (number) (number) (number) (number))))
+
+==================
+Invalid numeric value
+:error
+==================
+int8 field garbage
+
+---
+
+==================
+Unclosed array
+:error
+==================
+int8[] values [1, 2
+
+---
+
+==================
+Unterminated quoted string
+:error
+==================
+string field "unterminated
+
+---
+
+==================
+Quoted strings and Unicode
+==================
+string empty ""
+string escaped "a \"quote\" # text"
+wstring text 'café 雪'
+string[] values ['it\'s fine', "a,b", café]
+string unquoted hello world    # comment
+
+---
+
+(source_file
+  (field (type (string_type)) (identifier) (string))
+  (field (type (string_type)) (identifier) (string))
+  (field (type (string_type)) (identifier) (string))
+  (field (type (string_type) (array_bound)) (identifier)
+    (array (string) (string) (unquoted_string)))
+  (field (type (string_type)) (identifier) (unquoted_string))
+  (comment))
+
+==================
+Malformed exponent
+:error
+==================
+float64 value 1e+
+
+---
+
+==================
+Malformed hexadecimal value
+:error
+==================
+uint8 value 0xGG
+
+---
+
+==================
+Leading array comma
+:error
+==================
+int32[] values [,1]
+
+---

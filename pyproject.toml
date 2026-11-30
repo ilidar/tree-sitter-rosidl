@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tree-sitter-rosidl"
+version = "0.1.0"
+description = "Tree-sitter grammar for ROS interface definitions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "WTFPL"
+
+dependencies = ["tree-sitter>=0.25"]
+
+[tool.setuptools]
+packages = ["tree_sitter_rosidl", "tree_sitter_rosidl.queries"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+tree_sitter_rosidl = "bindings/python/tree_sitter_rosidl"
+"tree_sitter_rosidl.queries" = "queries"
+
+[tool.setuptools.package-data]
+"tree_sitter_rosidl.queries" = ["*.scm"]
+
+[[tool.setuptools.ext-modules]]
+name = "tree_sitter_rosidl._binding"
+sources = ["bindings/python/tree_sitter_rosidl/binding.c", "src/parser.c"]
+include-dirs = ["src"]

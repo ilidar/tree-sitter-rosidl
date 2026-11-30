@@ -1,0 +1,18 @@
+{
+  "grammars": [
+    {
+      "name": "rosidl",
+      "camelcase": "Rosidl",
+      "scope": "source.rosidl",
+      "path": ".",
+      "file-types": ["msg", "srv", "action"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Tree-sitter grammar for ROS interface definitions"
+  },
+  "bindings": {}
+}

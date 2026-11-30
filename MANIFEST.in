@@ -1,0 +1,3 @@
+include LICENSE grammar.js tree-sitter.json
+recursive-include src *.c *.h *.json
+recursive-include queries *.scm
